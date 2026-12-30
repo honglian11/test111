@@ -12,7 +12,6 @@ import com.droidtrail.harness.service.adb.AdbResult
 import com.droidtrail.harness.service.agent.PrimaryDisplayVisibility
 import com.droidtrail.harness.testing.DroidTrailRetentionCleaner
 import com.droidtrail.harness.testing.NetworkRestrictionController
-import com.droidtrail.harness.notificationdaily.DailySummaryScheduler
 import com.droidtrail.harness.ui.setup.PermissionSetupNavigator
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -41,7 +40,6 @@ class QwenPawApplication : Application() {
     @Inject lateinit var droidTrailSettingsRepository: DroidTrailSettingsRepository
     @Inject lateinit var retentionCleaner: DroidTrailRetentionCleaner
     @Inject lateinit var networkRestrictionController: NetworkRestrictionController
-    @Inject lateinit var dailySummaryScheduler: DailySummaryScheduler
     @Inject lateinit var permissionSetupNavigator: PermissionSetupNavigator
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     // Constructed only to trigger its init{} which registers the 5 A2A specialists into
@@ -63,7 +61,6 @@ class QwenPawApplication : Application() {
         a2aSpecialistRegistrar
         @Suppress("UNUSED_EXPRESSION")
         a2aRemoteWiring
-        appScope.launch { dailySummaryScheduler.reschedule() }
         // Migrate legacy single-config to multi-profile format on first launch
         appScope.launch {
             configRepository.ensureMigrated()

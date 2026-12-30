@@ -115,7 +115,6 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.7.6")
 
     implementation("androidx.datastore:datastore-preferences:1.0.0")
-    implementation("androidx.work:work-runtime-ktx:2.10.1")
 
     // Jetpack Compose + Material 3
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")

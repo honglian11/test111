@@ -23,7 +23,6 @@ import com.droidtrail.harness.wechat.WechatReplyRuntimeState
 import com.droidtrail.harness.wechat.WechatReplyStatus
 import com.droidtrail.harness.wechat.WechatNotificationCompatibility
 import com.droidtrail.harness.wechat.SecondaryWechatDiagnosticState
-import com.droidtrail.harness.notificationdaily.DailyNotificationCollector
 import com.droidtrail.harness.ui.chat.matchWechatReplyContact
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CancellationException
@@ -59,7 +58,6 @@ class NotificationListenerService : NotificationListenerService() {
     @Inject lateinit var candidates: WechatReplyCandidates
     @Inject lateinit var replyGenerator: AgentTextReplyService
     @Inject lateinit var replyStatus: WechatReplyStatus
-    @Inject lateinit var dailyCollector: DailyNotificationCollector
     @Inject lateinit var archive: MessagingArchive
     @Inject internal lateinit var secondaryDevice: SecondaryWechatDeviceReply
 
@@ -183,7 +181,6 @@ class NotificationListenerService : NotificationListenerService() {
         while (pendingReplies.tryReceive().isSuccess) Unit
         candidates.clear()
         replyStatus.clearPackages()
-        dailyCollector.clearActive()
         replyStatus.setCompatibility(WechatNotificationCompatibility.NO_NOTIFICATION)
         replyStatus.clearSecondaryDiagnostic()
         replyStatus.set(WechatReplyRuntimeState.IDLE)
@@ -195,8 +192,6 @@ class NotificationListenerService : NotificationListenerService() {
         sbn ?: return
         if (!isConnected) return
         AgentNotificationWake.counter.posted(sbn.packageName)
-        val dailyCapture = runCatching { dailyCollector.snapshot(sbn) }.getOrNull()
-        if (dailyCapture != null) serviceScope.launch { runCatching { dailyCollector.save(dailyCapture) } }
         val inspection = inspect(sbn)
         if (sbn.packageName == WeChatNotificationParser.PACKAGE_NAME) {
             observeSecondaryReply(sbn, inspection.candidate == null)
@@ -227,7 +222,6 @@ class NotificationListenerService : NotificationListenerService() {
 
     private fun handleNotificationRemoved(sbn: StatusBarNotification?, canceledByApp: Boolean) {
         sbn ?: return
-        dailyCollector.removed(sbn.key)
         notificationRevisions.remove(sbn.key)
         if (sbn.packageName == WeChatNotificationParser.PACKAGE_NAME) {
             replyStatus.removeSecondaryDiagnostic(sbn.key)
@@ -242,7 +236,6 @@ class NotificationListenerService : NotificationListenerService() {
         _connectionState.value = false
         candidates.clear()
         replyStatus.clearPackages()
-        dailyCollector.clearActive()
         replyStatus.setCompatibility(WechatNotificationCompatibility.NO_NOTIFICATION)
         replyStatus.clearSecondaryDiagnostic()
         replyStatus.set(WechatReplyRuntimeState.IDLE)

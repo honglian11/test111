@@ -40,7 +40,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -180,7 +179,6 @@ fun SettingsTab(
     val agentEntries = listOf(
         SettingEntry(stringResource(R.string.droidtrail_settings_agent), stringResource(R.string.droidtrail_settings_agent_desc), Icons.Filled.SmartToy, AgentConfigActivity::class.java),
         SettingEntry(stringResource(R.string.droidtrail_settings_memory), stringResource(R.string.droidtrail_settings_memory_desc), Icons.Filled.Memory, MemoryManagementActivity::class.java),
-        SettingEntry(stringResource(R.string.daily_notification_title), stringResource(R.string.daily_notification_settings_desc), Icons.Filled.Notifications, NotificationDailyActivity::class.java),
         SettingEntry(stringResource(R.string.droidtrail_settings_runtime), stringResource(R.string.droidtrail_settings_runtime_desc), Icons.Filled.Settings, RunningConfigActivity::class.java),
         SettingEntry(stringResource(R.string.droidtrail_settings_skill), stringResource(R.string.droidtrail_settings_skill_desc), Icons.Filled.Extension, SkillListActivity::class.java),
     )
